@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پەیامی دڵ · Valentine</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #1a1317;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      direction: rtl;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* calm dark background */
+    .bg-soft {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 40%, #2d2128, #120d10 80%);
+      z-index: 0;
+    }
+
+    /* main container */
+    .envelope-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 700px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* heart button — big, centered, inviting */
+    .heart-button {
+      background: none;
+      border: none;
+      font-size: 130px;
+      line-height: 1;
+      cursor: pointer;
+      filter: drop-shadow(0 15px 25px #a03f5b);
+      transition: transform 0.25s cubic-bezier(0.2, 1.2, 0.5, 1), filter 0.3s;
+      margin-bottom: 40px;
+      color: #ffc0d5;
+      text-shadow: 0 0 30px #ff6080, 0 0 60px #b64060;
+      animation: pulse 2.4s infinite ease-in-out;
+      transform-origin: center;
+    }
+
+    .heart-button:hover {
+      transform: scale(1.12);
+      filter: drop-shadow(0 20px 35px #d44e72);
+      color: #ffe2f0;
+    }
+
+    .heart-button:active {
+      transform: scale(0.9);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); text-shadow: 0 0 30px #ff6080, 0 0 60px #b64060; }
+      50% { transform: scale(1.05); text-shadow: 0 0 45px #ff80a0, 0 0 80px #ff3b6f; }
+    }
+
+    /* message envelope / letter card — 💌 style */
+    .message-letter {
+      background: #f2e4e0;  /* soft paper */
+      background-image: 
+        linear-gradient(#eed8d0 1px, transparent 1px),
+        linear-gradient(90deg, #eed8d0 1px, transparent 1px);
+      background-size: 30px 30px;
+      border-radius: 32px 32px 32px 8px;  /* envelope flap shape */
+      padding: 40px 32px;
+      width: 100%;
+      box-shadow: 0 30px 50px -15px #1a0b10, 0 0 0 2px #f5c6d0 inset, 0 0 0 6px #fae1e8 inset;
+      transform: scale(0.7) translateY(30px);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.5s cubic-bezier(0.3, 1.1, 0.4, 1.1), opacity 0.4s, visibility 0.4s;
+      border: 2px solid #ffb6c1;
+      position: relative;
+      margin-top: 20px;
+    }
+
+    .message-letter.show {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* decorative heart seal */
+    .letter-seal {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #cc7b8e;
+      color: #ffeef4;
+      font-size: 36px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 0 #8f5064, 0 12px 25px rgba(150, 50, 70, 0.6);
+      border: 3px solid #ffd8e0;
+      transition: 0.2s;
+    }
+
+    /* main text — exactly one line, big and clear */
+    .message-text {
+      font-size: clamp(32px, 7vw, 62px);
+      font-weight: 800;
+      color: #2c121b;
+      text-align: center;
+      line-height: 1.3;
+      word-break: keep-all;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;  /* fallback if screen too tiny, but keep one line ideally */
+      white-space: nowrap;
+      font-family: 'Inter', 'Segoe UI', 'Noto Sans Kurdish', sans-serif;
+      letter-spacing: -1px;
+      text-shadow: 2px 2px 0 #ffbfd0;
+    }
+
+    /* inline hearts with slight animation */
+    .inline-love {
+      display: inline-block;
+      font-size: 1.2em;
+      filter: drop-shadow(0 2px 8px #e65b7a);
+      animation: gentleBeat 2s infinite;
+    }
+
+    @keyframes gentleBeat {
+      0%, 100% { transform: scale(1); }
+      30% { transform: scale(1.2); }
+      50% { transform: scale(1.1); }
+    }
+
+    /* tiny signature at bottom */
+    .signature-line {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #8a4f60;
+      font-weight: 400;
+      letter-spacing: 2px;
+      font-size: 18px;
+      border-top: 2px dashed #dba5b5;
+      padding-top: 22px;
+    }
+
+    /* make sure everything fits */
+    @media (max-width: 500px) {
+      .heart-button {
+        font-size: 100px;
+      }
+      .message-letter {
+        padding: 30px 20px;
+      }
+      .message-text {
+        font-size: 32px;
+        white-space: normal; /* allow wrap on very small if needed, but prefer one line */
+      }
+    }
+
+    /* focus outline */
+    .heart-button:focus-visible {
+      outline: 4px solid #f09bb0;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-soft"></div>
+
+  <div class="envelope-container">
+    <!-- big heart button — click to open 💌 -->
+    <button class="heart-button" id="heartBtn" aria-label="کردنەوەی نامە">❤️</button>
+
+    <!-- message letter (envelope style) initially hidden -->
+    <div class="message-letter" id="messageLetter">
+      <div class="letter-seal">💌</div>
+
+      <!-- the exact text in one line with hearts -->
+      <div class="message-text">
+        <span class="inline-love">❤️</span> ئەز حەژ تە دکەم حسێنێ من <span class="inline-love">❤️</span>
+      </div>
+
+      <!-- simple romantic footer (optional) -->
+      <div class="signature-line">
+        <span>✦ ڤالانتاین 2026 ✦</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const heartBtn = document.getElementById('heartBtn');
+      const letter = document.getElementById('messageLetter');
+
+      heartBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        // show letter with class
+        letter.classList.add('show');
+
+        // small heart "squish" effect
+        heartBtn.style.transform = 'scale(0.85)';
+        heartBtn.style.transition = 'transform 0.15s';
+        setTimeout(() => {
+          heartBtn.style.transform = '';
+        }, 200);
+
+        // also bounce the seal a little
+        const seal = document.querySelector('.letter-seal');
+        if (seal) {
+          seal.style.transform = 'translateX(-50%) scale(1.1)';
+          setTimeout(() => {
+            seal.style.transform = '';
+          }, 300);
+        }
+      });
+
+      // additional press effects
+      heartBtn.addEventListener('mousedown', () => {
+        heartBtn.style.transform = 'scale(0.9)';
+      });
+      heartBtn.addEventListener('mouseup', () => {
+        heartBtn.style.transform = '';
+      });
+      heartBtn.addEventListener('mouseleave', () => {
+        heartBtn.style.transform = '';
+      });
+
+      // touch support
+      heartBtn.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        heartBtn.style.transform = 'scale(0.9)';
+      });
+      heartBtn.addEventListener('touchend', (e) => {
+        e.preventDefault();
+        heartBtn.style.transform = '';
+        letter.classList.add('show');
+      });
+    })();
+  </script>
+</body>
+</html>
